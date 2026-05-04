@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-electric-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-electric-dark transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-electric-blue border-2 border-electric-blue px-6 py-3 rounded-lg font-semibold hover:bg-electric-blue hover:text-white transition-all duration-300;
+  }
+  
+  .btn-green {
+    @apply bg-sustainable-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-sustainable-light transition-all duration-300;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-electric-blue to-sustainable-green bg-clip-text text-transparent;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:scale-105;
+  }
+}
