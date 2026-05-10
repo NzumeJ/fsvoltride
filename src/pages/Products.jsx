@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   Phone
 } from 'lucide-react';
+import BikeShowcase from '../components/BikeShowcase';
 
 const Products = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -240,7 +241,105 @@ const Products = () => {
         </div>
       </section>
 
-      {/* Electric Motorcycles */}
+      {/* Featured Bike Showcase */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Featured <span className="gradient-text">Motorcycle</span>
+            </h2>
+            <p className="text-xl text-gray-600">Experience our flagship model in 3D</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <BikeShowcase 
+                bike={motorcycles[0]}
+                size="xlarge"
+                autoRotate={true}
+                showControls={true}
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-3xl font-bold text-gray-900 mb-2">{motorcycles[0].name}</h3>
+                  <p className="text-lg text-gray-600">Our most popular urban electric motorcycle, perfect for daily commuting in Cameroon's cities.</p>
+                </div>
+
+                <div className="flex items-baseline space-x-4">
+                  <span className="text-4xl font-bold text-electric-blue">
+                    {motorcycles[0].price.toLocaleString()} FCFA
+                  </span>
+                  {motorcycles[0].workPayAvailable && (
+                    <span className="bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full font-medium">
+                      Work & Pay Available
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <Gauge className="w-5 h-5 text-electric-blue" />
+                      <span className="text-sm font-medium text-gray-600">Top Speed</span>
+                    </div>
+                    <div className="text-xl font-bold text-gray-900">{motorcycles[0].specs.speed}</div>
+                  </div>
+                  <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <MapPin className="w-5 h-5 text-electric-blue" />
+                      <span className="text-sm font-medium text-gray-600">Range</span>
+                    </div>
+                    <div className="text-xl font-bold text-gray-900">{motorcycles[0].specs.range}</div>
+                  </div>
+                  <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <Battery className="w-5 h-5 text-electric-blue" />
+                      <span className="text-sm font-medium text-gray-600">Battery</span>
+                    </div>
+                    <div className="text-xl font-bold text-gray-900">{motorcycles[0].specs.battery}</div>
+                  </div>
+                  <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                    <div className="flex items-center space-x-2 mb-1">
+                      <Clock className="w-5 h-5 text-electric-blue" />
+                      <span className="text-sm font-medium text-gray-600">Charging</span>
+                    </div>
+                    <div className="text-xl font-bold text-gray-900">{motorcycles[0].specs.charging}</div>
+                  </div>
+                </div>
+
+                <div className="flex space-x-4">
+                  <button className="flex-1 btn-primary">
+                    <ShoppingCart className="w-4 h-4 inline mr-2" />
+                    Buy Now
+                  </button>
+                  <button className="flex-1 btn-secondary">
+                    <Phone className="w-4 h-4 inline mr-2" />
+                    Schedule Test Ride
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* All Electric Motorcycles */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -250,7 +349,7 @@ const Products = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Electric <span className="gradient-text">Motorcycles</span>
+              All Electric <span className="gradient-text">Motorcycles</span>
             </h2>
             <p className="text-xl text-gray-600 mb-8">Choose the perfect ride for your needs</p>
             
@@ -272,7 +371,7 @@ const Products = () => {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {filteredMotorcycles.map((motorcycle, index) => (
               <motion.div
                 key={motorcycle.id}
@@ -281,73 +380,84 @@ const Products = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-white rounded-xl shadow-lg overflow-hidden card-hover"
               >
-                {motorcycle.popular && (
-                  <div className="bg-sustainable-green text-white text-center py-2 text-sm font-semibold">
-                    Most Popular
-                  </div>
-                )}
-                
-                <div className="p-6">
-                  <div className="bg-gray-100 rounded-lg h-48 mb-4 flex items-center justify-center">
-                    <Zap className="w-16 h-16 text-electric-blue" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+                  {/* 3D Bike Display */}
+                  <div className="flex items-center justify-center">
+                    <BikeShowcase 
+                      bike={motorcycle}
+                      size="medium"
+                      autoRotate={false}
+                      showControls={false}
+                    />
                   </div>
                   
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{motorcycle.name}</h3>
-                  
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="text-2xl font-bold text-electric-blue">
-                      {motorcycle.price.toLocaleString()} FCFA
-                    </div>
-                    {motorcycle.workPayAvailable && (
-                      <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
-                        Work & Pay Available
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Specs */}
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="flex items-center space-x-2 text-sm">
-                      <Gauge className="w-4 h-4 text-gray-500" />
-                      <span className="text-gray-700">{motorcycle.specs.speed}</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm">
-                      <MapPin className="w-4 h-4 text-gray-500" />
-                      <span className="text-gray-700">{motorcycle.specs.range}</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm">
-                      <Battery className="w-4 h-4 text-gray-500" />
-                      <span className="text-gray-700">{motorcycle.specs.battery}</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm">
-                      <Clock className="w-4 h-4 text-gray-500" />
-                      <span className="text-gray-700">{motorcycle.specs.charging}</span>
-                    </div>
-                  </div>
-
-                  {/* Features */}
-                  <div className="mb-6">
-                    <div className="text-sm font-semibold text-gray-700 mb-2">Features:</div>
-                    <div className="space-y-1">
-                      {motorcycle.features.slice(0, 3).map((feature, idx) => (
-                        <div key={idx} className="flex items-center space-x-2 text-xs text-gray-600">
-                          <CheckCircle className="w-3 h-3 text-sustainable-green" />
-                          <span>{feature}</span>
+                  {/* Bike Info */}
+                  <div className="flex flex-col justify-between">
+                    <div>
+                      {motorcycle.popular && (
+                        <div className="bg-sustainable-green text-white text-center py-2 text-sm font-semibold rounded-lg mb-3">
+                          Most Popular
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                      )}
+                      
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">{motorcycle.name}</h3>
+                      
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="text-2xl font-bold text-electric-blue">
+                          {motorcycle.price.toLocaleString()} FCFA
+                        </div>
+                        {motorcycle.workPayAvailable && (
+                          <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                            Work & Pay Available
+                          </span>
+                        )}
+                      </div>
 
-                  {/* Actions */}
-                  <div className="flex space-x-3">
-                    <button className="flex-1 btn-primary text-sm">
-                      <ShoppingCart className="w-4 h-4 inline mr-2" />
-                      Buy Now
-                    </button>
-                    <button className="flex-1 btn-secondary text-sm">
-                      <Phone className="w-4 h-4 inline mr-2" />
-                      Inquire
-                    </button>
+                      {/* Specs */}
+                      <div className="grid grid-cols-2 gap-3 mb-4">
+                        <div className="flex items-center space-x-2 text-sm">
+                          <Gauge className="w-4 h-4 text-gray-500" />
+                          <span className="text-gray-700">{motorcycle.specs.speed}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-sm">
+                          <MapPin className="w-4 h-4 text-gray-500" />
+                          <span className="text-gray-700">{motorcycle.specs.range}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-sm">
+                          <Battery className="w-4 h-4 text-gray-500" />
+                          <span className="text-gray-700">{motorcycle.specs.battery}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-sm">
+                          <Clock className="w-4 h-4 text-gray-500" />
+                          <span className="text-gray-700">{motorcycle.specs.charging}</span>
+                        </div>
+                      </div>
+
+                      {/* Features */}
+                      <div className="mb-4">
+                        <div className="text-sm font-semibold text-gray-700 mb-2">Key Features:</div>
+                        <div className="space-y-1">
+                          {motorcycle.features.slice(0, 3).map((feature, idx) => (
+                            <div key={idx} className="flex items-center space-x-2 text-xs text-gray-600">
+                              <CheckCircle className="w-3 h-3 text-sustainable-green" />
+                              <span>{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex space-x-3">
+                      <button className="flex-1 btn-primary text-sm">
+                        <ShoppingCart className="w-4 h-4 inline mr-2" />
+                        Buy Now
+                      </button>
+                      <button className="flex-1 btn-secondary text-sm">
+                        <Phone className="w-4 h-4 inline mr-2" />
+                        Inquire
+                      </button>
+                    </div>
                   </div>
                 </div>
               </motion.div>

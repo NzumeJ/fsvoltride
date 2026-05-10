@@ -13,6 +13,8 @@ import {
   CheckCircle,
   ArrowRight
 } from 'lucide-react';
+import BikeShowcaseSection from '../components/BikeShowcaseSection';
+import BackgroundBike from '../components/BackgroundBike';
 
 const Home = () => {
   const services = [
@@ -77,12 +79,16 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-electric-blue to-electric-dark text-white overflow-hidden">
         <div className="absolute inset-0 bg-black opacity-20"></div>
+        
+        {/* 3D Background Bike */}
+        <BackgroundBike className="opacity-60" />
+        
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center"
+            className="text-center relative z-10"
           >
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
               Powering the Future of
@@ -148,6 +154,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Bike Showcase Section */}
+      <BikeShowcaseSection />
 
       {/* Why Choose Us */}
       <section className="py-20 bg-white">
