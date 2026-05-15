@@ -1,13 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Zap, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
+import bikeImages from '../config/bikeImages';
 
 const BikeShowcase = ({ 
   bike, 
   autoRotate = true, 
   showControls = true,
   className = "",
-  size = "medium" 
+  size = "medium",
+  images = bikeImages
 }) => {
   const [rotation, setRotation] = useState(0);
   const [isAutoRotating, setIsAutoRotating] = useState(autoRotate);
@@ -122,70 +124,76 @@ const BikeShowcase = ({
             transition: isDragging ? 'none' : 'transform 0.1s ease-out'
           }}
         >
-          {/* Bike Silhouette - Front */}
+          {/* Bike Image - Front View */}
           <div 
             className="absolute inset-0 flex items-center justify-center"
             style={{ transform: 'translateZ(100px)' }}
           >
-            <div className="relative">
-              {/* Bike Body */}
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6 }}
-                className="relative"
-              >
-                {/* Main Frame */}
-                <div className="w-48 h-32 bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg relative">
-                  {/* Seat */}
-                  <div className="absolute top-2 right-8 w-16 h-4 bg-gray-800 rounded"></div>
-                  {/* Handlebars */}
-                  <div className="absolute top-0 left-8 w-2 h-12 bg-gray-700 rounded"></div>
-                  <div className="absolute top-0 left-4 w-12 h-2 bg-gray-700 rounded"></div>
-                  {/* Wheels */}
-                  <div className="absolute bottom-0 left-4 w-12 h-12 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-                  <div className="absolute bottom-0 right-4 w-12 h-12 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-                  {/* Battery Indicator */}
-                  <div className="absolute top-8 left-20 w-8 h-4 bg-green-500 rounded animate-pulse"></div>
-                </div>
-                
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-blue-400 opacity-20 blur-xl rounded-lg scale-110"></div>
-              </motion.div>
-            </div>
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <img 
+                src={images.front} 
+                alt="Electric Motorcycle Front View"
+                className="w-56 h-40 object-contain filter drop-shadow-2xl"
+                style={{
+                  filter: 'drop-shadow(0 0 25px rgba(59, 130, 246, 0.6))'
+                }}
+                onError={(e) => {
+                  console.error('Failed to load front image:', images.front);
+                  e.target.style.display = 'none';
+                }}
+              />
+              
+              {/* Glow Effect */}
+              <div className="absolute inset-0 bg-blue-400 opacity-25 blur-xl rounded-lg scale-110"></div>
+            </motion.div>
           </div>
 
-          {/* Bike Silhouette - Side */}
+          {/* Bike Image - Side View */}
           <div 
             className="absolute inset-0 flex items-center justify-center"
             style={{ transform: 'rotateY(90deg) translateZ(100px)' }}
           >
             <div className="relative">
-              <div className="w-56 h-24 bg-gradient-to-r from-blue-700 to-blue-900 rounded-lg relative">
-                {/* Side Profile */}
-                <div className="absolute top-2 right-12 w-20 h-3 bg-gray-800 rounded"></div>
-                <div className="absolute bottom-0 left-6 w-14 h-14 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-                <div className="absolute bottom-0 right-6 w-14 h-14 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-              </div>
-              <div className="absolute inset-0 bg-blue-400 opacity-20 blur-xl rounded-lg scale-110"></div>
+              <img 
+                src={images.side} 
+                alt="Electric Motorcycle Side View"
+                className="w-64 h-40 object-contain filter drop-shadow-2xl"
+                style={{
+                  filter: 'drop-shadow(0 0 25px rgba(59, 130, 246, 0.6))'
+                }}
+                onError={(e) => {
+                  console.error('Failed to load side image:', images.side);
+                  e.target.style.display = 'none';
+                }}
+              />
+              <div className="absolute inset-0 bg-blue-400 opacity-25 blur-xl rounded-lg scale-110"></div>
             </div>
           </div>
 
-          {/* Bike Silhouette - Back */}
+          {/* Bike Image - Back View */}
           <div 
             className="absolute inset-0 flex items-center justify-center"
             style={{ transform: 'rotateY(180deg) translateZ(100px)' }}
           >
             <div className="relative">
-              <div className="w-48 h-32 bg-gradient-to-r from-blue-800 to-blue-600 rounded-lg relative">
-                <div className="absolute top-2 left-8 w-16 h-4 bg-gray-800 rounded"></div>
-                <div className="absolute top-0 right-8 w-2 h-12 bg-gray-700 rounded"></div>
-                <div className="absolute top-0 right-4 w-12 h-2 bg-gray-700 rounded"></div>
-                <div className="absolute bottom-0 left-4 w-12 h-12 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-                <div className="absolute bottom-0 right-4 w-12 h-12 border-4 border-gray-900 rounded-full bg-gray-200"></div>
-                <div className="absolute top-8 right-20 w-8 h-4 bg-green-500 rounded animate-pulse"></div>
-              </div>
-              <div className="absolute inset-0 bg-blue-400 opacity-20 blur-xl rounded-lg scale-110"></div>
+              <img 
+                src={images.back} 
+                alt="Electric Motorcycle Back View"
+                className="w-56 h-40 object-contain filter drop-shadow-2xl"
+                style={{
+                  filter: 'drop-shadow(0 0 25px rgba(59, 130, 246, 0.6))'
+                }}
+                onError={(e) => {
+                  console.error('Failed to load back image:', images.back);
+                  e.target.style.display = 'none';
+                }}
+              />
+              <div className="absolute inset-0 bg-blue-400 opacity-25 blur-xl rounded-lg scale-110"></div>
             </div>
           </div>
 

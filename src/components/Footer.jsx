@@ -22,12 +22,20 @@ const Footer = () => {
               Powering the future of mobility in Cameroon with eco-friendly electric motorcycles and smart transportation solutions.
             </p>
             <div className="flex space-x-4">
-              <Facebook className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
-              <Twitter className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
-              <Instagram className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
-              <Youtube className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              <a href="https://www.facebook.com/profile.php?id=61589213505249" target="_blank" rel="noopener noreferrer">
+                <Facebook className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
+              <a href="https://twitter.com/fsvoltride" target="_blank" rel="noopener noreferrer">
+                <Twitter className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
+              <a href="https://www.instagram.com/fsvoltride/" target="_blank" rel="noopener noreferrer">
+                <Instagram className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
+              <a href="https://www.youtube.com/@FSVoltRide" target="_blank" rel="noopener noreferrer">
+                <Youtube className="w-5 h-5 text-gray-400 hover:text-white cursor-pointer transition-colors" />
+              </a>
             </div>
-          </div>
+          </div> 
 
           {/* Quick Links */}
           <div>
@@ -63,16 +71,16 @@ const Footer = () => {
                 <MapPin className="w-5 h-5 text-electric-blue" />
                 <div>
                   <p className="text-gray-400 text-sm">Douala, Cameroon</p>
-                  <p className="text-gray-500 text-xs">Akwa District, Near Bonaberi</p>
+                  <p className="text-gray-500 text-xs">Behind Camrail field, Road to IPD </p>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-electric-blue" />
-                <p className="text-gray-400 text-sm">+237 123 456 789</p>
+                <p className="text-gray-400 text-sm">+237 677 987 654</p>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-electric-blue" />
-                <p className="text-gray-400 text-sm">info@fsvoltride.com</p>
+                <p className="text-gray-400 text-sm">fsvoltride@gmail.com</p>
               </div>
             </div>
           </div>
