@@ -252,10 +252,10 @@ const Services = () => {
                   
                   <div className="border-t pt-4">
                     <div className="text-lg font-bold text-gray-900 mb-4">{service.price}</div>
-                    <button className="w-full btn-primary flex items-center justify-center">
+                    <a href={`https://wa.me/237673039354?text=Hello, I'm interested in learning more about your ${service.title} service.`} target="_blank" rel="noopener noreferrer" className="w-full btn-primary flex items-center justify-center">
                       Learn More
                       <ArrowRight className="w-4 h-4 ml-2" />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </motion.div>
@@ -338,9 +338,9 @@ const Services = () => {
                     <span>Priority maintenance service</span>
                   </li>
                 </ul>
-                <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+                <a href="https://wa.me/237673039354?text=Hello, I'm interested in your Fleet Solutions for businesses." target="_blank" rel="noopener noreferrer" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                   Explore Fleet Solutions
-                </button>
+                </a>
               </motion.div>
               
               <motion.div
@@ -388,13 +388,13 @@ const Services = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary flex items-center justify-center">
+              <a href="tel:+237673039354" className="btn-primary flex items-center justify-center">
                 <Phone className="w-5 h-5 mr-2" />
                 Call Us Now
-              </button>
-              <button className="btn-secondary flex items-center justify-center">
+              </a>
+              <a href="/contact" className="btn-secondary flex items-center justify-center">
                 Schedule Consultation
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>

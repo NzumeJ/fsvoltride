@@ -324,14 +324,14 @@ const Products = () => {
                 </div>
 
                 <div className="flex space-x-4">
-                  <button className="flex-1 btn-primary">
+                  <a href="tel:+237673039354" className="flex-1 btn-primary flex items-center justify-center">
                     <ShoppingCart className="w-4 h-4 inline mr-2" />
                     Buy Now
-                  </button>
-                  <button className="flex-1 btn-secondary">
+                  </a>
+                  <a href="https://wa.me/237673039354?text=Hello, I'm interested in scheduling a test ride for the Voltride Urban Pro." target="_blank" rel="noopener noreferrer" className="flex-1 btn-secondary flex items-center justify-center">
                     <Phone className="w-4 h-4 inline mr-2" />
                     Schedule Test Ride
-                  </button>
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -449,14 +449,14 @@ const Products = () => {
 
                     {/* Actions */}
                     <div className="flex space-x-3">
-                      <button className="flex-1 btn-primary text-sm">
+                      <a href="tel:+237673039354" className="flex-1 btn-primary text-sm flex items-center justify-center">
                         <ShoppingCart className="w-4 h-4 inline mr-2" />
                         Buy Now
-                      </button>
-                      <button className="flex-1 btn-secondary text-sm">
+                      </a>
+                      <a href={`https://wa.me/237673039354?text=Hello, I'm interested in the ${motorcycle.name}. Can you provide more information?`} target="_blank" rel="noopener noreferrer" className="flex-1 btn-secondary text-sm flex items-center justify-center">
                         <Phone className="w-4 h-4 inline mr-2" />
                         Inquire
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -524,7 +524,9 @@ const Products = () => {
                   </div>
                 </div>
 
-                <button className="w-full btn-primary">Order Battery</button>
+                <a href={`https://wa.me/237673039354?text=Hello, I'm interested in ordering the ${battery.name}.`} target="_blank" rel="noopener noreferrer" className="w-full btn-primary flex items-center justify-center">
+                Order Battery
+              </a>
               </motion.div>
             ))}
           </div>
@@ -563,7 +565,9 @@ const Products = () => {
                 <div className="text-lg font-bold text-electric-blue mb-3">
                   {accessory.price.toLocaleString()} FCFA
                 </div>
-                <button className="w-full btn-secondary text-sm">Add to Cart</button>
+                <a href={`https://wa.me/237673039354?text=Hello, I'm interested in the ${accessory.name}.`} target="_blank" rel="noopener noreferrer" className="w-full btn-secondary text-sm flex items-center justify-center">
+                Add to Cart
+              </a>
               </motion.div>
             ))}
           </div>
@@ -585,12 +589,12 @@ const Products = () => {
               Visit our showroom in Douala or contact us for a test ride. Flexible payment options available!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="https://wa.me/237673039354?text=Hello, I'd like to schedule a test ride for an electric motorcycle." target="_blank" rel="noopener noreferrer" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 Schedule Test Ride
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="tel:+237673039354" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 Download Brochure
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
