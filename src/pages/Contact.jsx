@@ -27,25 +27,25 @@ const Contact = () => {
     {
       icon: <MapPin className="w-6 h-6" />,
       title: "Main Showroom",
-      details: "Akwa District, Douala, Cameroon\nNear Bonaberi Bridge",
+      details: "Behind Camrail field,Road leading to IPD, Douala, Cameroon",
       color: "bg-electric-blue"
     },
     {
       icon: <Phone className="w-6 h-6" />,
       title: "Phone",
-      details: "+237 123 456 789\n+237 987 654 321",
+      details: "+237 6 73 03 93 54",
       color: "bg-sustainable-green"
     },
     {
       icon: <Mail className="w-6 h-6" />,
       title: "Email",
-      details: "info@fsvoltride.com\nsupport@fsvoltride.com",
+      details: "fsvoltride@gmail.com",
       color: "bg-purple-600"
     },
     {
       icon: <Clock className="w-6 h-6" />,
       title: "Business Hours",
-      details: "Monday - Friday: 8:00 AM - 6:00 PM\nSaturday: 9:00 AM - 4:00 PM\nSunday: Closed",
+      details: "Monday - Saturday: 8:00 AM - 5:30 PM\nThursday: 9:30 AM - 5:30 PM\nSunday: Closed",
       color: "bg-orange-500"
     }
   ];
@@ -54,25 +54,25 @@ const Contact = () => {
     {
       name: "Sales Department",
       contact: "sales@fsvoltride.com",
-      phone: "+237 123 456 789",
+      phone: "+237 6 73 03 93 54",
       description: "For sales inquiries, product information, and purchases"
     },
     {
       name: "Customer Support",
       contact: "support@fsvoltride.com",
-      phone: "+237 987 654 321",
+      phone: "+237 6 73 03 93 54",
       description: "For technical support, maintenance, and service requests"
     },
     {
       name: "Fleet Solutions",
       contact: "fleet@fsvoltride.com",
-      phone: "+237 555 123 456",
+      phone: "+237 6 73 03 93 54",
       description: "For business fleet inquiries and bulk orders"
     },
     {
       name: "Work & Pay Program",
       contact: "workpay@fsvoltride.com",
-      phone: "+237 555 789 012",
+      phone: "+237 6 73 03 93 54",
       description: "For installment plan applications and inquiries"
     }
   ];
@@ -80,7 +80,7 @@ const Contact = () => {
   const faqs = [
     {
       question: "How do I schedule a test ride?",
-      answer: "You can schedule a test ride by calling us at +237 123 456 789 or filling out the contact form with your preferred date and time."
+      answer: "You can schedule a test ride by calling us at +237 6 73 03 93 54 or filling out the contact form with your preferred date and time."
     },
     {
       question: "What documents do I need for the Work & Pay program?",
@@ -100,10 +100,25 @@ const Contact = () => {
     }
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-    // Handle form submission here
+
+    // Prepare email content
+    const emailSubject = encodeURIComponent(`Contact Form: ${formData.subject}`);
+    const emailBody = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Phone: ${formData.phone}\n` +
+      `Service: ${formData.service || 'Not specified'}\n` +
+      `Subject: ${formData.subject}\n\n` +
+      `Message:\n${formData.message}`
+    );
+
+    // Open email client with pre-filled content
+    window.location.href = `mailto:fsvoltride@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+
+    // Reset form after submission
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
@@ -457,14 +472,14 @@ const Contact = () => {
               Our customer service team is ready to help you with any questions or concerns.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
+              <a href="tel:+237673039354" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
                 Call Us Now
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
+              </a>
+              <a href="https://wa.me/237673039354" target="_blank" rel="noopener noreferrer" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 <MessageCircle className="w-5 h-5 inline mr-2" />
                 Start WhatsApp Chat
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
