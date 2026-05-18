@@ -223,14 +223,14 @@ const WorkPay = () => {
               with low down payment and pay as you earn.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="https://wa.me/237673039354?text=Hello, I'm interested in applying for the Work & Pay program. Please provide me with the application details." target="_blank" rel="noopener noreferrer" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <FileText className="w-5 h-5 inline mr-2" />
                 Apply Now
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="tel:+237673039354" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
-                Call: +237 123 456 789
-              </button>
+                Call: +237 6 73 03 93 54
+              </a>
             </div>
           </motion.div>
         </div>
@@ -353,16 +353,19 @@ const WorkPay = () => {
                   ))}
                 </ul>
 
-                <button 
-                  className={`w-full py-3 rounded-lg font-semibold transition-all ${
-                    plan.popular 
-                      ? 'btn-primary' 
+                <a
+                  href={`https://wa.me/237673039354?text=Hello, I'm interested in the ${plan.name}. Down payment: ${plan.downPayment.toLocaleString()} FCFA, Monthly payment: ${plan.monthlyPayment.toLocaleString()} FCFA for ${plan.duration} months. Total cost: ${plan.totalCost.toLocaleString()} FCFA. Please provide more information.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-3 rounded-lg font-semibold transition-all flex items-center justify-center ${
+                    plan.popular
+                      ? 'btn-primary'
                       : 'btn-secondary'
                   }`}
-                  onClick={() => setSelectedPlan(plan.id)}
                 >
                   {selectedPlan === plan.id ? 'Selected' : 'Choose This Plan'}
-                </button>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
               </motion.div>
             ))}
           </div>
@@ -538,14 +541,14 @@ const WorkPay = () => {
               Join thousands of riders who have transformed their income with our Work & Pay program.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="https://wa.me/237673039354?text=Hello, I'm ready to apply for the Work & Pay program online. Please guide me through the application process." target="_blank" rel="noopener noreferrer" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <FileText className="w-5 h-5 inline mr-2" />
                 Apply Online Now
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="/contact" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
                 Schedule Consultation
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>

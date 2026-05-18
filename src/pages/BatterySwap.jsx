@@ -310,9 +310,27 @@ const BatterySwap = () => {
                   ))}
                 </div>
 
-                <button className="w-full btn-primary text-sm">
-                  {station.status === 'active' ? 'Get Directions' : 'Notify When Available'}
-                </button>
+                {station.status === 'active' ? (
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${station.coordinates}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full btn-primary text-sm flex items-center justify-center"
+                  >
+                    Get Directions
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                ) : (
+                  <a
+                    href={`https://wa.me/237673039354?text=Hello, I'm interested in being notified when the ${station.name} becomes available. Please contact me when it opens.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full btn-secondary text-sm flex items-center justify-center"
+                  >
+                    Notify When Available
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                )}
               </motion.div>
             ))}
           </div>
@@ -401,16 +419,19 @@ const BatterySwap = () => {
                   ))}
                 </ul>
 
-                <button 
-                  className={`w-full py-3 rounded-lg font-semibold transition-all ${
-                    plan.popular 
-                      ? 'btn-primary' 
+                <a
+                  href={`https://wa.me/237673039354?text=Hello, I'm interested in the ${plan.name} for ${plan.price}. This plan includes ${plan.swaps} with the following features: ${plan.features.slice(0, 3).join(', ')}. Please provide more information.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-3 rounded-lg font-semibold transition-all flex items-center justify-center ${
+                    plan.popular
+                      ? 'btn-primary'
                       : 'btn-secondary'
                   }`}
-                  onClick={() => setSelectedPlan(plan.id)}
                 >
                   {selectedPlan === plan.id ? 'Selected' : 'Select Plan'}
-                </button>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
               </motion.div>
             ))}
           </div>
@@ -432,14 +453,14 @@ const BatterySwap = () => {
               Join the battery swapping revolution and never worry about charging time again.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="https://wa.me/237673039354?text=Hello, I'm interested in downloading the mobile app for battery swapping." target="_blank" rel="noopener noreferrer" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <Smartphone className="w-5 h-5 inline mr-2" />
                 Download Mobile App
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="tel:+237673039354" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
                 Contact Sales
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>

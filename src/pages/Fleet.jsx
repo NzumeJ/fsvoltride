@@ -262,9 +262,15 @@ const Fleet = () => {
             />
           </div>
           <div className="flex items-end">
-            <button className="w-full btn-primary bg-white text-electric-blue hover:bg-gray-100">
+            <a
+              href={`https://wa.me/237673039354?text=Hello, I've calculated my potential savings with your ROI calculator. Fleet size: ${fleetSize}, Monthly fuel cost: ${fuelCost.toLocaleString()} FCFA, Monthly maintenance: ${maintenance.toLocaleString()} FCFA. Estimated monthly savings: ${monthlySavings.toLocaleString()} FCFA, Annual savings: ${annualSavings.toLocaleString()} FCFA. Please provide more information.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center"
+            >
               Calculate Savings
-            </button>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </a>
           </div>
         </div>
 
@@ -311,13 +317,13 @@ const Fleet = () => {
               Reduce costs, improve efficiency, and enhance your sustainability profile.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="/contact" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
                 Schedule Consultation
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="https://wa.me/237673039354?text=Hello, I'm interested in downloading the fleet brochure. Please send me the brochure with detailed information about your fleet solutions." target="_blank" rel="noopener noreferrer" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 Download Fleet Brochure
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -458,9 +464,15 @@ const Fleet = () => {
                   ))}
                 </ul>
 
-                <button className="w-full btn-primary">
+                <a
+                  href={`https://wa.me/237673039354?text=Hello, I'm interested in the ${pkg.name} for ${pkg.size}. Setup time: ${pkg.setupTime}. Ideal for: ${pkg.idealFor}. Please provide a detailed quote.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full btn-primary flex items-center justify-center"
+                >
                   Get Quote
-                </button>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
               </motion.div>
             ))}
           </div>
@@ -579,14 +591,14 @@ const Fleet = () => {
               Join leading businesses in Cameroon that have already made the switch to electric mobility.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary bg-white text-electric-blue hover:bg-gray-100">
+              <a href="/contact" className="btn-primary bg-white text-electric-blue hover:bg-gray-100 flex items-center justify-center">
                 <Phone className="w-5 h-5 inline mr-2" />
                 Schedule Fleet Consultation
-              </button>
-              <button className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue">
+              </a>
+              <a href="https://wa.me/237673039354?text=Hello, I'm interested in requesting a detailed ROI analysis for my fleet. Please provide information on potential savings and benefits." target="_blank" rel="noopener noreferrer" className="btn-secondary border-white text-white hover:bg-white hover:text-electric-blue flex items-center justify-center">
                 <BarChart3 className="w-5 h-5 inline mr-2" />
                 Request ROI Analysis
-              </button>
+              </a>
             </div>
           </motion.div>
         </div>
